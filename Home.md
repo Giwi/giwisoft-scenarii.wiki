@@ -73,20 +73,17 @@ node dist/index.js trigger scenarios/smoke.yml --fail-on none
 
 ## Typical architecture
 
-```text
-scenarios/*.yml ──► scheduler / API / CI webhook
-                         │
-                         ▼
-                  worker thread (fetch / Lightpanda)
-                         │
-                         ▼
-                 metrics + step results
-                    │              │
-                    ▼              ▼
-             SQLite/Postgres   notifications
-                    │
-                    ▼
-             dashboard + REST API
+```mermaid
+flowchart LR
+  S["scenarios/*.yml"] --> T["Scheduler / REST API / CI webhook"]
+  T --> W["Worker thread"]
+  W --> H["HTTP fetch"]
+  W --> B["Lightpanda browser"]
+  W --> DB[("SQLite / PostgreSQL")]
+  DB --> UI["Dashboard + REST API"]
+  DB --> N["Notification router"]
+  N --> C["Telegram · email · Slack · Discord"]
+  N --> C2["Teams · ntfy · PagerDuty · webhook"]
 ```
 
 ## Status and versioning

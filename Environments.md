@@ -69,6 +69,16 @@ The selected profile is part of the server's run options, so it applies to sched
 
 Step-level headers still override profile headers.
 
+```mermaid
+flowchart LR
+  Y["Scenario YAML<br/>base_url, headers, variables"] --> M["Environment merge"]
+  P["Profile<br/>base_url, headers, variables, secrets"] --> M
+  E["Process env<br/>{{env.NAME}}"] --> P
+  M --> R["Resolved scenario"]
+  R --> S1["http.get /api/me"]
+  R --> S2["browser.navigate /login"]
+```
+
 ## Invalid profile
 
 ```bash

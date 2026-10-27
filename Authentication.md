@@ -40,6 +40,21 @@ Safety rules:
 - an admin cannot change their own role,
 - the last admin cannot lock themselves out through the UI.
 
+```mermaid
+flowchart TD
+  Q["Request"] --> A{"Session cookie?"}
+  A -- yes --> R{"Role"}
+  R -- admin --> OK["Full access"]
+  R -- user --> U["read + trigger"]
+  A -- no --> B{"Bearer token?"}
+  B -- yes --> S{"Token scopes"}
+  S -- admin --> OK
+  S -- read/trigger --> U
+  B -- no --> P{"Public path?"}
+  P -- yes --> OK2["Allow"]
+  P -- no --> D["401 / 403"]
+```
+
 ## User management
 
 CLI:

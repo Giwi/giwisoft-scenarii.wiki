@@ -43,6 +43,49 @@ node dist/index.js server \
 
 ## Data model
 
+```mermaid
+erDiagram
+  scenario_runs ||--o{ step_metrics : contains
+  scenario_runs {
+    int id PK
+    text scenario_name
+    text started_at
+    text finished_at
+    int duration_ms
+    int success
+    int flaky
+    text created_at
+  }
+  step_metrics {
+    int id PK
+    int run_id FK
+    text step_name
+    text action
+    int success
+    int status_code
+    int response_time_ms
+    int attempts
+    text error
+    text request_url
+    text request_method
+    text request_headers
+    text request_body
+    text response_headers
+    text response_body
+  }
+  scenario_tags {
+    text scenario_name PK
+    text tags
+  }
+  users {
+    text username PK
+    text password_hash
+    text role
+    text totp_secret
+    int totp_enabled
+  }
+```
+
 | Table | Contents |
 |-------|----------|
 | `scenario_runs` | One row per run: scenario, start/finish, duration, success, flaky, created_at |

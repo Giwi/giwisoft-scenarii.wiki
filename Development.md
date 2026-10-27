@@ -15,7 +15,13 @@ frontend/           Angular dashboard
 tests/              Node test runner suites
 scenarios/          example scenarios
 docs/               static site
-wiki/               GitHub wiki pages
+```
+
+The wiki is a separate repository, typically checked out beside the main repo:
+
+```text
+scenarii/           application
+scenarii-wiki/      this documentation (GitHub wiki clone)
 ```
 
 ## Install and build
@@ -40,6 +46,15 @@ npm run dev:frontend   # Angular HMR only
 ```bash
 npm test               # build backend, compile tests, run all suites
 npm run lint           # tsc --noEmit
+```
+
+```mermaid
+flowchart LR
+  C["Change"] --> T["npm run lint"]
+  T --> U["npm test"]
+  U --> B["npm run build"]
+  B --> F["frontend build"]
+  B --> R["release / container"]
 ```
 
 Tests use the Node test runner and include:
@@ -91,7 +106,7 @@ case 'browser.hover': {
 2. Register it with the correct `requireScope('read'|'trigger'|'admin')`.
 3. Register literal paths such as `/api/scenarios/bulk/run` **before** `/:name` routes.
 4. Return `sendError(res, 500, err)` on unexpected failures.
-5. Add it to the API table in `README.md` and `wiki/API.md`.
+5. Add it to the API table in `README.md` and `API.md` in the wiki repo.
 
 ## Frontend conventions
 
@@ -105,34 +120,26 @@ case 'browser.hover': {
 
 - `README.md`: concise front matter and feature overview.
 - `docs/index.html`: marketing/static site.
-- `wiki/`: GitHub wiki source (this documentation).
+- this wiki repository: long-form documentation.
 
 ## Publish this wiki
 
-A helper is included:
+The wiki repository is checked out at `../scenarii-wiki`:
 
 ```bash
-scripts/publish-wiki.sh
-```
-
-It clones `git@github.com:Giwi/giwisoft-scenarii.wiki.git`, copies every markdown page from `wiki/`, commits, and pushes. Override the remote with:
-
-```bash
-WIKI_REMOTE=git@github.com:owner/repo.wiki.git scripts/publish-wiki.sh
-```
-
-Manual publish:
-
-```bash
-git clone git@github.com:Giwi/giwisoft-scenarii.wiki.git /tmp/scenarii-wiki
-cp wiki/*.md /tmp/scenarii-wiki/
-cd /tmp/scenarii-wiki
+cd ../scenarii-wiki
 git add .
 git commit -m "docs: refresh wiki"
 git push
 ```
 
-GitHub renders `Home.md` as the wiki home and `_Sidebar.md` / `_Footer.md` as navigation.
+First-time clone, after the GitHub wiki has at least one page:
+
+```bash
+git clone git@github.com:Giwi/giwisoft-scenarii.wiki.git ../scenarii-wiki
+```
+
+GitHub renders `Home.md` as the wiki home and `_Sidebar.md` / `_Footer.md` as navigation. Mermaid blocks render as diagrams in the wiki.
 
 ## Release checklist
 

@@ -115,6 +115,29 @@ steps:
 - HTTP steps do not retry by default. Browser steps retry twice by default.
 - `browser.evaluate`, `browser.screenshot`, and `browser.screenshot_compare` never retry.
 
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Trigger as CLI / API / Cron / Webhook
+  participant Runner
+  participant DB as SQLite / PostgreSQL
+  participant Worker
+  participant Dash as Dashboard / WS
+  participant Notify as Notifications
+
+  Trigger->>Runner: load scenario (+ environment profile)
+  Runner->>DB: create run row → run_id
+  Runner->>Worker: execute steps in order
+  loop each step
+    Worker-->>Runner: step_progress
+    Runner-->>Dash: step_progress (run_id, step, status)
+  end
+  Worker-->>Runner: completed metrics
+  Runner->>DB: complete run + step rows
+  Runner-->>Dash: scenario_run (run_id, success)
+  Runner->>Notify: state transition (pass ↔ fail)
+```
+
 ## Step conditions
 
 ```yaml

@@ -52,6 +52,18 @@ The scenarios directory is rescanned every 5 seconds:
 
 No restart needed. Use `--scenarios-dir` to point at a different folder.
 
+```mermaid
+flowchart TD
+  T["Cron tick"] --> P{"Paused?"}
+  P -- yes --> X["Skip this tick"]
+  P -- no --> W{"Inside a time window?"}
+  W -- no --> X
+  W -- yes --> D{"depends_on last run failed?"}
+  D -- yes --> X
+  D -- no --> R["Run scenario"]
+  R --> A["Evaluate alert thresholds"]
+```
+
 ## Pause and resume
 
 Pausing stops future cron ticks for that scenario without deleting the file.

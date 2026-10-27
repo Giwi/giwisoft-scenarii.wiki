@@ -32,6 +32,33 @@ Endpoints:
 
 These endpoints do not use session or API-token auth. The signature/secret is the authentication.
 
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Provider as GitHub / GitLab
+  participant API as Scenarii API
+  participant Rules as Rule matcher
+  participant Runner
+  participant DB as Database
+
+  Provider->>API: POST /api/webhooks/{provider}
+  API->>API: verify HMAC / secret token
+  alt invalid signature
+    API-->>Provider: 401
+  else valid and duplicate
+    API-->>Provider: 202 duplicate
+  else valid
+    API->>Rules: normalize event + match rule
+    alt no match
+      API-->>Provider: 202 ignored
+    else match
+      API->>Runner: start scenario with WEBHOOK_* vars
+      API-->>Provider: 202 accepted
+      Runner->>DB: persist run + steps
+    end
+  end
+```
+
 ## GitHub setup
 
 1. Repository → Settings → Webhooks → Add webhook.

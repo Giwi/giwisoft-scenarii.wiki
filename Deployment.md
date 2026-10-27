@@ -1,5 +1,21 @@
 # Deployment
 
+## Topology
+
+```mermaid
+flowchart LR
+  U["Browser / CI"] --> P["TLS reverse proxy"]
+  P --> A["Scenarii API + dashboard"]
+  A --> S["Scheduler"]
+  A --> DB[("PostgreSQL / SQLite")]
+  A --> D["data/ screenshots"]
+  A --> BK["backups/"]
+  S --> W["Worker threads"]
+  W --> L["Lightpanda"]
+  W --> API["Target APIs / sites"]
+  A --> N["Notification channels"]
+```
+
 ## Container image
 
 Build:

@@ -151,6 +151,25 @@ curl -X POST \
 
 `wait=true` forces persistence so `/api/runs/:id` is immediately usable.
 
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CI
+  participant API
+  participant Runner
+  participant DB as Database
+
+  CI->>API: POST /api/scenarios/Smoke/run?wait=true
+  API->>DB: create run row
+  API->>Runner: execute scenario
+  Runner->>DB: complete run + steps
+  Runner-->>API: metrics + run_id
+  API-->>CI: 200 status + run_id + metrics
+  CI->>API: GET /api/runs/:id
+  API->>DB: read run + steps
+  API-->>CI: 200 run detail
+```
+
 ## Fetching a run
 
 ```bash

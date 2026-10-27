@@ -16,6 +16,16 @@ The Angular dashboard is served at `/` by the API process. Authentication is on 
 | Profile | `/profile` | Email, language, theme, avatar, password, 2FA |
 | Public status | `/public/status/:name` | Shareable anonymous status page |
 
+```mermaid
+flowchart LR
+  L["/scenarios<br/>list"] --> D["/scenario/:name<br/>detail"]
+  O["/overview<br/>heatmap · p95 · flaky · bulk"] --> D
+  D --> C["Compare two runs"]
+  D --> A["/artifacts<br/>screenshots"]
+  D --> E["/scenario/:name/edit<br/>YAML editor"]
+  P["/public/status/:name<br/>anonymous"] -.-> D
+```
+
 ## Scenario list
 
 - Pass/fail badge for the latest run.

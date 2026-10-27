@@ -15,6 +15,20 @@ Supported channels:
 
 Delivery retries three times with exponential backoff. Successful and failed deliveries are counted in Prometheus metrics.
 
+```mermaid
+flowchart TD
+  E{"Run finished"} --> C{"State changed?<br/>pass ↔ fail"}
+  C -- no --> Stop["No notification"]
+  C -- yes --> S{"muted or maintenance?"}
+  S -- yes --> Stop
+  S -- no --> R["Build event payload"]
+  R --> T["Telegram"]
+  R --> M["Email"]
+  R --> SL["Slack / Discord / Teams"]
+  R --> N["ntfy / PagerDuty"]
+  R --> W["Generic webhook<br/>template + HMAC"]
+```
+
 ## Minimal configuration
 
 ```yaml
